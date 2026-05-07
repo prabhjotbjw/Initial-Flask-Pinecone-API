@@ -1,0 +1,4 @@
+flask
+gunicorn
+pinecone
+pinecone-plugin-assistant
