@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, request
 from pinecone import Pinecone
-from pinecone_plugins.assistant.models.chat import Message
+from pinecone.models.assistant import Message
 import os
 
 
@@ -20,10 +20,6 @@ if not APP_API_KEY:
     raise ValueError("Missing APP_API_KEY environment variable")
 
 pc = Pinecone(api_key=PINECONE_API_KEY)
-
-assistant = pc.assistant.Assistant(
-    assistant_name=ASSISTANT_NAME
-)
 
 
 @app.route("/", methods=["GET"])
@@ -62,7 +58,8 @@ def ask():
             Message(role="user", content=question.strip())
         ]
 
-        response = assistant.chat(
+        response = pc.assistants.chat(
+            assistant_name=ASSISTANT_NAME,
             messages=chat_context
         )
 
